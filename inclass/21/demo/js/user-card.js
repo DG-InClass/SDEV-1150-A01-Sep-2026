@@ -52,7 +52,10 @@ class UserCard extends HTMLElement {
     // TODO: Clone the template content and append it to the shadow root.
     const content = template.content.cloneNode(true);
     // TODO: Read the avatar attribute and use it as the image src.
-    const image = content.querySelector('img');
+    this.image = content.querySelector('img');
+    this.image.src = 'assets/avatar/avatar.png';
+    this.image.alt = 'Profile photo for user';
+    /* Logic moved to the attributeChangedCallback
     const name = this.querySelector('[slot="name"]')?.textContent ?? 'user';
     //                                              \/            \/
     //  If this is not null, then use .textContent   |             |
@@ -60,9 +63,22 @@ class UserCard extends HTMLElement {
     // <span slot="name">   <--- we'll use this text for the alt attribute of our image
     image.src = this.getAttribute('avatar') || 'assets/avatars/avatar.png';
     image.alt= `Profile photo for ${name}`;
-
+    */
     shadow.append(content);
   }
+
+  static get observedAttributes() {
+    return ['avatar'];
+  }
+
+  attributeChangedCallback(name, oldValue, newValue) {
+    if(name === 'avatar' && oldValue !== newValue) {
+      this.image.src = newValue || 'assets/avatars/avatar.png';
+      let name = this.querySelector('[slot="name"]')?.textContent ?? 'user';
+      this.image.alt = `Profile photo for ${name}`;
+    }
+  }
 }
+
 // TODO: Register the custom element with customElements.define('user-card', UserCard).
 customElements.define('user-card', UserCard);

@@ -53,7 +53,7 @@ class UserCard extends HTMLElement {
     const content = template.content.cloneNode(true);
     // TODO: Read the avatar attribute and use it as the image src.
     this.image = content.querySelector('img');
-    this.image.src = 'assets/avatar/avatar.png';
+    this.image.src = 'assets/avatars/avatar.png';
     this.image.alt = 'Profile photo for user';
     /* Logic moved to the attributeChangedCallback
     const name = this.querySelector('[slot="name"]')?.textContent ?? 'user';

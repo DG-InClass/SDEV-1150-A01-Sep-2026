@@ -107,9 +107,24 @@ p {
 }
 
 course-info {
-  /* TODO: Provide --course-info-* custom property values from the page theme. */
+  --course-info-bg: var(--surface);
+  --course-info-color: var(--text);
+  --course-info-muted: var(--muted);
+  --course-info-border: var(--border);
+  --course-info-accent: var(--accent);
+  --course-info-accent-soft: var(--accent-soft);
+  --course-info-details-bg: color-mix(in srgb, var(--surface), var(--accent-soft) 35%);
+  --course-info-summary-bg: color-mix(in srgb, var(--surface), var(--accent-soft) 65%);
+}
+
+course-info::part(card) {
+  box-shadow: 0 10px 24px rgb(31 41 51 / 8%);
+}
+
+course-info::part(summary) {
+  border-bottom: 1px solid color-mix(in srgb, var(--border), transparent 25%);
 }
 
 course-info::part(credits) {
-  /* TODO: Add a small page-level accent treatment for the exposed credits part. */
+  outline: 2px solid color-mix(in srgb, var(--accent), white 45%);
 }

@@ -9,12 +9,22 @@ template.innerHTML = `
     }
 
     :host {
-      /* TODO: Define --card-* variables that read from --course-info-* page values. */
+      --card-bg: var(--course-info-bg, #ffffff);
+      --card-color: var(--course-info-color, #1f2933);
+      --card-muted: var(--course-info-muted, #5b6675);
+      --card-border: var(--course-info-border, #a7b2a2);
+      --card-accent: var(--course-info-accent, #1b6b63);
+      --card-accent-soft: var(--course-info-accent-soft, #dcebe7);
+      --details-bg: var(--course-info-details-bg, #eef4ec);
+      --summary-bg: var(--course-info-summary-bg, #d7e4d3);
       display: block;
       height: 100%;
     }
 
-    /* TODO: Use :host([variant="featured"]) to style featured cards. */
+    :host([variant="featured"]) .card {
+      border-color: var(--card-accent);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--card-accent), transparent 78%);
+    }
 
     .card {
       display: grid;
@@ -23,10 +33,10 @@ template.innerHTML = `
       height: 100%;
       min-height: 100%;
       padding: 1rem;
-      border: 1px solid #a7b2a2;
+      border: 1px solid var(--card-border);
       border-radius: 8px;
-      background: #ffffff;
-      color: #1f2933;
+      background: var(--card-bg);
+    s  color: var(--card-color);
     }
 
     .meta {
@@ -34,7 +44,7 @@ template.innerHTML = `
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
-      color: #1b6b63;
+      color: var(--card-accent);
       font-size: 0.8rem;
       font-weight: 700;
       text-transform: uppercase;
@@ -44,8 +54,8 @@ template.innerHTML = `
       flex: 0 0 auto;
       padding: 0.22rem 0.55rem;
       border-radius: 999px;
-      background: #dcebe7;
-      color: #123f3a;
+      background: var(--card-accent-soft);
+      color: var(--card-accent);
       font-size: 0.82rem;
       font-weight: 700;
       line-height: 1;
@@ -64,15 +74,15 @@ template.innerHTML = `
     }
 
     .requisites {
-      color: #5b6675;
+      color: var(--card-muted);
       font-size: 0.88rem;
     }
 
     details {
       overflow: hidden;
-      border: 1px solid #c5d2bf;
+      border: 1px solid var(--card-border);
       border-radius: 8px;
-      background: #eef4ec;
+      background: var(--details-bg);
     }
 
     summary {
@@ -81,8 +91,8 @@ template.innerHTML = `
       justify-content: space-between;
       gap: 0.75rem;
       padding: 0.55rem 0.7rem;
-      background: #d7e4d3;
-      color: #314136;
+      background: var(--summary-bg);
+      color: var(--card-color);
       cursor: pointer;
       font-size: 0.88rem;
       font-weight: 700;
@@ -99,7 +109,7 @@ template.innerHTML = `
     }
 
     summary span:last-child {
-      color: #536356;
+      color: var(--card-muted);
       font-size: 0.78rem;
       font-weight: 600;
       text-transform: none;
@@ -118,17 +128,35 @@ template.innerHTML = `
       padding-bottom: 0.8rem;
     }
 
-    /* TODO: Use ::slotted(...) to style assigned course-code, course-name, requisites, and description content. */
+    ::slotted([slot="course-code"]) {
+      color: var(--card-accent);
+      font-weight: 700;
+    }
+
+    ::slotted([slot="course-name"]) {
+      color: var(--card-color);
+      font-weight: 700;
+    }
+
+    ::slotted([slot="requisites"]) {
+      color: var(--card-muted);
+      font-size: 0.88rem;
+    }
+
+    ::slotted([slot="description"]) {
+      color: var(--card-color);
+      line-height: 1.45;
+    }
   </style>
 
-  <article class="card">
+  <article class="card" part="card">
     <div class="meta">
       <slot name="course-code">COURSE0000</slot>
       <h3><slot name="course-name">Unknown course</slot></h3>
     </div>
-    <details>
-      <summary>
-        <span class="credits"><span data-credits>0</span> credits</span>
+    <details part="details">
+      <summary part="summary">
+        <span class="credits" part="credits"><span data-credits>0</span> credits</span>
         <span>(click for details)</span>
       </summary>
       <p class="requisites"><slot name="requisites">No requisites listed.</slot></p>

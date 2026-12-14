@@ -28,15 +28,90 @@ describe('user-card', () => {
   // Fill these in during class. The component is complete; our job is to
   // prove its public behavior through DOM, property, method, attribute, and
   // event assertions.
-  it.todo('renders Shadow DOM content from the user property');
+  it('renders Shadow DOM content from the user property', () => {
+    // Arrange
+    const card = renderCard(); // put the `<user-card>` into the page's DOM
+    // Act
+    const root = card.shadowRoot;
+    // Assert
+    expect(root.querySelector('h2').textContent).toBe('Clarence James');
+    expect(root.querySelector('.location').textContent).toBe('Sunshine Coast, Australia');
+    expect(root.querySelector('.about').textContent).toContain('AU contact');
+  });
 
-  it.todo('renders a profile image with useful alt text');
+  it('renders a profile image with useful alt text', () => {
+    // Arrange
+    const card = renderCard();
+    // Act
+    const image = card.shadowRoot.querySelector('img');
+    const src = image.getAttribute('src');
+    const alt = image.getAttribute('alt');
+    // Assert
+    expect(src).toBe('https://randomuser.me/api/portraits/men/75.jpg');
+    expect(alt).toBe('Profile photo for Clarence James');
+  });
 
-  it.todo('updates the card when the user property changes');
+  it('updates the card when the user property changes', () => {
+    // Arrange
+    const card = renderCard(); // Remember that the default user is testUsers[0]
+    // Act
+    card.user = testUsers[1]; // Changing the user
+    // Assert
+    const userId = card.getAttribute('user-id');
+    const name = card.shadowRoot.querySelector('h2').textContent;
+    const location = card.shadowRoot.querySelector('.location').textContent;
+    expect(userId).toBe('aa3aca4b-d139-4ae7-bd65-1d601cdaf3f2');
+    expect(name).toBe('Brayden Silva');
+    expect(location).toBe('Saint Paul, United States');
+  });
 
-  it.todo('updates followed state with follow() and unfollow()');
+  it('updates followed state with follow() and unfollow()', () => {
+    // Arrange
+    const card = renderCard();
+    const button = card.shadowRoot.querySelector('button');
+    // Act
+    card.follow();
+    // Assert
+    expect(card.followed).toBe(true);
+    expect(card.hasAttribute('followed')).toBe(true);
+    expect(button.textContent).toBe('Following');
 
-  it.todo('syncs observed attributes into component state');
+    // Act
+    card.unfollow();
+    // Assert
+    expect(card.followed).toBe(false);
+    expect(card.hasAttribute('followed')).toBe(false);
+    expect(button.textContent).toBe('Follow');
+  });
 
-  it.todo('dispatches a bubbling and composed follow-change event');
+  it('syncs observed attributes into component state', () => {
+    // Arrange
+    const card = renderCard();
+    const image = card.shadowRoot.querySelector('img');
+    // Act
+    card.setAttribute('avatar', 'https://randomuser.me/api/portraits/men/32.jpg');
+    card.setAttribute('followed', '');
+    // Assert
+    expect(image.getAttribute('src')).toBe('https://randomuser.me/api/portraits/men/32.jpg');
+    expect(card.followed).toBe(true);
+    expect(card.shadowRoot.querySelector('button').textContent).toBe('Following');
+  });
+
+  it('dispatches a bubbling and composed follow-change event', () => {
+    // Arrange
+    const card = renderCard();
+    const listener = vi.fn(); // We're going to listen in on an event
+    document.body.addEventListener('follow-change', listener);
+    // Act
+    card.shadowRoot.querySelector('button').click();
+    // Assert
+    expect(listener).toHaveBeenCalledTimes(1);
+    const event = listener.mock.calls[0][0];
+    expect(event.detail).toEqual({
+      id: '2788dcba-54f4-4bc6-9233-a5da11845daa',
+      followed: true,
+    });
+    expect(event.bubbles).toBe(true);
+    expect(event.composed).toBe(true);
+  });
 });
